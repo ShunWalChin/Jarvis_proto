@@ -66,4 +66,37 @@ Objetivo: remover do servidor `64.181.178.125` exclusivamente:
 
 ## Log
 
-Pendente: sera atualizado apos a remocao efetiva.
+### 2026-07-30
+
+Documentacao publicada antes da remocao:
+
+- commit inicial: `803a179`
+- branch: `main`
+- repo: `https://github.com/ShunWalChin/Jarvis_proto`
+
+Remocao executada no servidor `64.181.178.125`:
+
+| Alvo | Resultado |
+| --- | --- |
+| `jaja` | container removido, `/opt/jaja` removido, vhost removido |
+| `jarvis-second-brain` | compose derrubado, containers removidos, volumes removidos, `/home/opc/jarvis-second-brain` removido, vhost removido |
+| `casaduque` | `/opt/casaduque` removido, vhost removido |
+| `panoramas-adventure` | containers removidos, volumes removidos, imagens locais exclusivas removidas, `/opt/panoramas-adventure` removido, vhost e logs Nginx removidos |
+
+Certificados removidos via Certbot:
+
+- `jaja.64.181.178.125.nip.io`
+- `jarvis.64.181.178.125.nip.io`
+- `casaduque.64.181.178.125.nip.io`
+- `panoramas.64.181.178.125.nip.io`
+
+Validacao final:
+
+- `nginx -t`: sucesso
+- `nginx`: ativo
+- containers alvo: ausentes
+- volumes alvo: ausentes
+- diretorios alvo: ausentes
+- busca residual por nomes `jaja`, `jarvis`, `casaduque` e `panoramas` em `/home/opc`, `/opt`, `/srv` e volumes Docker: vazia
+
+Observacao: como o servidor possui um `default_server` para `januariamg.com.br`, hostnames desconhecidos podem cair no fallback quando se ignora validacao TLS. Isso nao significa que os servicos antigos continuem rodando; os vhosts, certificados, containers e dados especificos foram removidos.
